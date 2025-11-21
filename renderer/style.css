@@ -1,0 +1,489 @@
+/* ------------------------------
+   ベース設定
+------------------------------ */
+
+:root {
+    --bg: #020617;
+    --bg-elevated: #020617;
+    --bg-elevated-soft: #020617;
+    --border-subtle: rgba(148, 163, 184, 0.25);
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.08);
+    --accent-strong: #0ea5e9;
+    --accent-shadow: rgba(56, 189, 248, 0.45);
+    --success: #22c55e;
+    --success-shadow: rgba(34, 197, 94, 0.4);
+    --secondary: #4b5563;
+    --secondary-shadow: rgba(31, 41, 55, 0.7);
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --text-soft: #6b7280;
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.8);
+    --shadow-inner: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+/* 日本語ゴシック寄りのサンセリフを優先 */
+body {
+    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        system-ui, sans-serif;
+    color: var(--text-main);
+    background: radial-gradient(circle at 0 0, #0b1120 0, #020617 45%, #000 100%);
+}
+
+/* ルートコンテナ */
+.app-root {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ------------------------------
+   ヘッダー
+------------------------------ */
+
+.header {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: linear-gradient(to right, #020617, #020617 35%, #020617 100%);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(18px);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.workspace-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.workspace-label-caption {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-soft);
+}
+
+.workspace-label-value {
+    font-size: 12px;
+    color: var(--text-main);
+    max-width: 380px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(248, 250, 252, 0.04);
+    background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.2), #020617);
+    color: var(--accent);
+}
+
+.app-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.app-title-main {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+
+.app-title-sub {
+    font-size: 10px;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+}
+
+/* ------------------------------
+   レイアウト
+------------------------------ */
+
+.main {
+    display: flex;
+    flex: 1;
+    padding: 10px 10px 12px;
+    gap: 10px;
+}
+
+/* ------------------------------
+   サイドバー
+------------------------------ */
+
+.sidebar {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at 0 0, #020617, #020617 60%, #000 100%);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 10px 12px 8px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(31, 41, 55, 0.8);
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), #020617);
+}
+
+.sidebar-header h2 {
+    font-size: 13px;
+    margin: 0;
+    color: var(--text-main);
+}
+
+.file-count {
+    font-size: 11px;
+    color: var(--text-soft);
+}
+
+.sidebar-body {
+    flex: 1;
+    padding: 6px 8px 8px;
+    overflow-y: auto;
+}
+
+/* スクロールバー */
+.sidebar-body::-webkit-scrollbar,
+.editor-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar-body::-webkit-scrollbar-thumb,
+.editor-container::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 999px;
+}
+
+.sidebar-body::-webkit-scrollbar-track,
+.editor-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#file-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#file-list li {
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+}
+
+#file-list li::before {
+    content: "◆";
+    font-size: 9px;
+    color: rgba(148, 163, 184, 0.7);
+}
+
+#file-list li:hover {
+    background: rgba(30, 64, 175, 0.6);
+}
+
+#file-list li.active {
+    background: radial-gradient(circle at 0 0, var(--accent-soft), #020617);
+    color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+}
+
+/* ------------------------------
+   エディタペイン
+------------------------------ */
+
+.editor-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at 100% 0, rgba(56, 189, 248, 0.12), #020617 55%, #000 100%);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+.editor-topbar {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    border-bottom: 1px solid rgba(31, 41, 55, 0.8);
+    background: linear-gradient(to right,
+            rgba(15, 23, 42, 0.96),
+            rgba(15, 23, 42, 0.9));
+}
+
+.file-breadcrumb {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.file-breadcrumb-label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+}
+
+.file-breadcrumb-path {
+    font-size: 12px;
+    color: var(--text-main);
+    max-width: 480px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ------------------------------
+   エディタ本体
+------------------------------ */
+
+.editor-container {
+    flex: 1;
+    padding: 10px 10px 8px;
+    background: radial-gradient(circle at 0 0, #020617, #020617 60%, #020617 100%);
+    box-shadow: var(--shadow-inner);
+}
+
+#editor {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(31, 41, 55, 0.9);
+    padding: 10px 12px;
+    resize: none;
+    font-family: "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas,
+        "SF Mono", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    background: radial-gradient(circle at 0 0, #020617, #020617 70%, #020617);
+    color: var(--text-main);
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.95);
+}
+
+#editor::placeholder {
+    color: #4b5563;
+}
+
+#editor:focus {
+    outline: none;
+    border-color: rgba(56, 189, 248, 0.7);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5),
+        0 0 25px rgba(56, 189, 248, 0.35);
+}
+
+/* ------------------------------
+   AI パネル
+------------------------------ */
+
+.ai-panel {
+    border-top: 1px solid rgba(31, 41, 55, 0.8);
+    padding: 8px 10px 10px;
+    background: linear-gradient(to bottom,
+            rgba(15, 23, 42, 0.96),
+            rgba(2, 6, 23, 0.98));
+}
+
+.ai-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ai-title-block h3 {
+    margin: 0;
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.ai-caption {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--text-soft);
+}
+
+.ai-body {
+    margin-top: 6px;
+}
+
+#ai-prompt {
+    width: 100%;
+    min-height: 70px;
+    max-height: 120px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(31, 41, 55, 0.95);
+    background: radial-gradient(circle at 100% 0, #020617, #020617 70%, #020617);
+    color: var(--text-main);
+    padding: 8px 10px;
+    font-size: 12px;
+    resize: vertical;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
+}
+
+#ai-prompt::placeholder {
+    color: #4b5563;
+}
+
+#ai-prompt:focus {
+    outline: none;
+    border-color: rgba(56, 189, 248, 0.8);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5),
+        0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.ai-footer {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.status-label {
+    font-size: 11px;
+    color: var(--text-soft);
+}
+
+/* ------------------------------
+   立体ボタン (3D Buttons)
+------------------------------ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transform: translateY(0);
+    transition: transform 0.08s ease, box-shadow 0.08s ease,
+        background 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.btn-icon {
+    font-size: 14px;
+}
+
+/* Primary (AI 実行ボタン) */
+.btn-primary {
+    color: #e5e7eb;
+    background: linear-gradient(145deg, #1d4ed8, #2563eb, #38bdf8);
+    box-shadow: 0 4px 0 #1d4ed8, 0 10px 18px rgba(37, 99, 235, 0.55);
+    border: 1px solid rgba(129, 140, 248, 0.6);
+}
+
+/* Success (保存ボタン) */
+.btn-success {
+    color: #e5e7eb;
+    background: linear-gradient(145deg, #15803d, #16a34a, #22c55e);
+    box-shadow: 0 4px 0 #166534, 0 10px 18px var(--success-shadow);
+    border: 1px solid rgba(74, 222, 128, 0.6);
+}
+
+/* Secondary (フォルダ選択など) */
+.btn-secondary {
+    color: #e5e7eb;
+    background: linear-gradient(145deg, #111827, #1f2937, #020617);
+    box-shadow: 0 4px 0 #020617, 0 10px 18px var(--secondary-shadow);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4),
+        0 14px 26px rgba(15, 23, 42, 0.9);
+    opacity: 0.96;
+}
+
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.7),
+        0 8px 15px rgba(15, 23, 42, 0.9);
+    opacity: 0.9;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+    box-shadow: 0 2px 0 rgba(15, 23, 42, 1),
+        0 8px 15px rgba(15, 23, 42, 0.9);
+}
+
+/* ------------------------------
+   レスポンシブ（最低限）
+------------------------------ */
+
+@media (max-width: 960px) {
+    .main {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: 200px;
+    }
+
+    .editor-pane {
+        flex: 1;
+    }
+
+    .file-breadcrumb-path {
+        max-width: 240px;
+    }
+}

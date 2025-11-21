@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Editor (Cursor風)</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-root">
+      <header class="header">
+        <div class="header-left">
+          <button id="btn-select-folder" class="btn btn-secondary">
+            <span class="btn-icon">📂</span>
+            <span>フォルダを開く</span>
+          </button>
+          <div class="workspace-info">
+            <div class="workspace-label-caption">Workspace</div>
+            <div id="workspace-label" class="workspace-label-value">
+              ワークスペース未選択
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="badge">Beta</div>
+          <div class="app-title">
+            <span class="app-title-main">AI Editor</span>
+            <span class="app-title-sub">for Code</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <h2>ファイル一覧</h2>
+            <span class="file-count" id="file-count-label"></span>
+          </div>
+          <div class="sidebar-body">
+            <ul id="file-list"></ul>
+          </div>
+        </aside>
+
+        <section class="editor-pane">
+          <div class="editor-topbar">
+            <div class="file-breadcrumb">
+              <span class="file-breadcrumb-label">編集中のファイル</span>
+              <span id="current-file-label" class="file-breadcrumb-path">
+                ファイル未選択
+              </span>
+            </div>
+            <button id="btn-save-file" class="btn btn-success">
+              <span class="btn-icon">💾</span>
+              <span>保存</span>
+            </button>
+          </div>
+
+          <div class="editor-container">
+            <textarea
+              id="editor"
+              spellcheck="false"
+              placeholder="// ここにコードが表示されます"
+            ></textarea>
+          </div>
+
+          <div class="ai-panel">
+            <div class="ai-header">
+              <div class="ai-title-block">
+                <h3>AI アシスト</h3>
+                <p class="ai-caption">
+                  このファイルに対して、やりたい変更内容を自然言語で指示してください。
+                </p>
+              </div>
+            </div>
+
+            <div class="ai-body">
+              <textarea
+                id="ai-prompt"
+                placeholder="例: 例外処理を追加して、ログ出力をINFOレベルで行うようにしてください。変数名も読みやすくリファクタリングして。"
+              ></textarea>
+            </div>
+
+            <div class="ai-footer">
+              <button id="btn-ai-update" class="btn btn-primary">
+                <span class="btn-icon">🤖</span>
+                <span>このファイルを AI で書き換え</span>
+              </button>
+              <span id="status-label" class="status-label"></span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
